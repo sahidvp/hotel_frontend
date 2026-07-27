@@ -143,7 +143,7 @@ export default function PortalScrollHero() {
 
         {/* Content Layer B: Shown at the end (Interior lobby context) */}
         <div className="portal-content content-interior-text">
-          <span className="portal-subtitle gold-text">Welcome to Luxury</span>
+          <span className="portal-subtitle gold-text">Welcome t0 Luxury</span>
           <h1 className="portal-title font-light">Experience Redefined</h1>
           <p className="portal-desc">
             Bespoke amenities, signature dining, and meticulously crafted suites await your arrival.
