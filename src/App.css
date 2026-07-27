@@ -584,3 +584,291 @@
     padding: 6rem 5%;
   }
 }
+
+/* --- Portal Scroll Hero Styles --- */
+.portal-scroll-container {
+  height: 300vh;
+  position: relative;
+  background-color: #060606;
+}
+
+.portal-sticky-frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Default value for safe fallback if javascript is slow to bind */
+  --portal-progress: 0;
+}
+
+.portal-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity, clip-path, filter;
+}
+
+.portal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dark-tint {
+  background: radial-gradient(circle at center, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.9) 100%);
+}
+
+.warm-tint {
+  background: radial-gradient(circle at center, rgba(10, 10, 10, 0.15) 0%, rgba(10, 10, 10, 0.85) 100%);
+}
+
+/* Exterior layer scales up and blurs out */
+.layer-exterior {
+  z-index: 1;
+  transform: scale(calc(1 + var(--portal-progress) * var(--portal-progress) * 4.5));
+  opacity: calc(1 - clamp(0, (var(--portal-progress) - 0.45) / 0.35, 1));
+  filter: blur(calc(var(--portal-progress) * var(--portal-progress) * 12px));
+}
+
+/* Interior layer starts slightly scaled down and is revealed by a clip-path portal */
+.layer-interior {
+  z-index: 2;
+  transform: scale(calc(0.85 + var(--portal-progress) * 0.15));
+  --portal-radius: calc(clamp(0, (var(--portal-progress) - 0.15) / 0.65, 1) * 150%);
+  clip-path: circle(var(--portal-radius) at 50% 50%);
+}
+
+/* Common style for content overlays */
+.portal-content {
+  position: absolute;
+  z-index: 10;
+  max-width: 850px;
+  padding: 0 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Exterior content fades out and slides up */
+.content-exterior {
+  z-index: 11;
+  opacity: calc(1 - clamp(0, var(--portal-progress) / 0.3, 1));
+  transform: translateY(calc(var(--portal-progress) * -120px));
+}
+
+/* Interior content fades in and slides up from below */
+.content-interior-text {
+  z-index: 12;
+  opacity: calc(clamp(0, (var(--portal-progress) - 0.65) / 0.3, 1));
+  transform: translateY(calc((1 - clamp(0, (var(--portal-progress) - 0.65) / 0.3, 1)) * 60px));
+}
+
+/* Interactive elements in hidden content must be clickable only when visible */
+.portal-cta-btn {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 1.1rem 2.8rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+  transition: var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+  pointer-events: auto; /* Allow clicking the button */
+  border-radius: 4px;
+}
+
+.portal-cta-btn:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.45);
+}
+
+.portal-title {
+  font-size: 5.5rem;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  letter-spacing: -1.5px;
+  font-weight: 300;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.portal-title.font-light {
+  font-weight: 300;
+}
+
+.portal-subtitle {
+  font-family: var(--font-primary);
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.gold-text {
+  color: var(--color-accent);
+}
+
+.portal-desc {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  margin-bottom: 3rem;
+  max-width: 650px;
+  margin-inline: auto;
+  line-height: 1.7;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.portal-local-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+  width: calc(var(--portal-progress) * 100%);
+  z-index: 20;
+}
+
+/* Scroll Hint mouse animation */
+.scroll-hint-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+  opacity: calc(1 - clamp(0, var(--portal-progress) / 0.15, 1));
+  transition: opacity 0.3s ease;
+}
+
+.scroll-hint-text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.scroll-hint-mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-hint-wheel {
+  width: 4px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheelAnim 2s infinite;
+}
+
+@keyframes scrollWheelAnim {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+}
+
+/* Mobile Portal Fallback Styles */
+.mobile-portal-hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.mobile-bg-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.mobile-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: opacity, transform;
+}
+
+.mobile-hero-bg.exterior {
+  animation: mobileExteriorFade 14s infinite alternate ease-in-out;
+}
+
+.mobile-hero-bg.interior {
+  animation: mobileInteriorFade 14s infinite alternate ease-in-out;
+}
+
+@keyframes mobileExteriorFade {
+  0%, 42% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  58%, 100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes mobileInteriorFade {
+  0%, 42% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+  58%, 100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* Responsive adjustment for Portal titles */
+@media (max-width: 992px) {
+  .portal-title {
+    font-size: 4rem;
+  }
+}
+@media (max-width: 768px) {
+  .portal-title {
+    font-size: 3rem;
+  }
+}

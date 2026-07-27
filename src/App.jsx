@@ -11,6 +11,7 @@ import ThreeDBackground from './components/ThreeDBackground';
 import TiltCard from './components/TiltCard';
 import ScrollReveal from './components/ScrollReveal';
 import CustomCursor from './components/CustomCursor';
+import PortalScrollHero from './components/PortalScrollHero';
 
 // WhatsApp Configuration
 const WHATSAPP_NUMBER = "919072829481"; // Replace with your WhatsApp business number (include country code, without '+' or spaces)
@@ -70,35 +71,8 @@ function App() {
         </button>
       </nav>
 
-      {/* Hero Section */}
-      <header className="hero" id="home">
-        <img src="/hotel_hero.png" alt="Park Lane Hotel Exterior" className="hero-bg" />
-        <div className="hero-overlay"></div>
-        <div className="hero-content">
-          <ScrollReveal animation="fade" delay={100} duration={1000}>
-            <span className="hero-subtitle">Welcome to Elegance</span>
-          </ScrollReveal>
-
-          <ScrollReveal animation="slide-up" delay={300} duration={1000}>
-            <h1 className="hero-title">Experience Luxury Redefined</h1>
-          </ScrollReveal>
-
-          <ScrollReveal animation="slide-up" delay={500} duration={1000}>
-            <p className="hero-desc">
-              Discover a world of unparalleled comfort, impeccable service, and breathtaking views at the heart of the city.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal animation="scale-in" delay={700} duration={1000}>
-            <button className="hero-btn">
-              Explore Rooms <ChevronRight size={20} />
-            </button>
-          </ScrollReveal>
-        </div>
-        <a href="#about" className="scroll-indicator">
-          <ChevronDown size={32} />
-        </a>
-      </header>
+      {/* Portal Scroll Hero Section (outside-to-inside scroll portal) */}
+      <PortalScrollHero />
 
       {/* About Showcase Section */}
       <section className="section" id="about">
